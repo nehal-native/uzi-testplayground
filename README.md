@@ -48,7 +48,7 @@ curl "http://localhost:3000/artists/ana/slots?date=2026-12-28&duration=50"
 - `slots` are start times (`HH:MM`) every 15 minutes from opening. A service may finish exactly at closing but not after it.
 - A day off (or a service longer than the working day) returns `200` with `"slots": []`.
 - Unknown artist: `404`. Invalid or missing `date` or `duration`: `400`.
-- Times are the artist's local wall-clock time; bookings and holidays are not considered.
+- Times are the artist's local wall-clock time; holidays are not considered.
 
 ## Bookings
 
