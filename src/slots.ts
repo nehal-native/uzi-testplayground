@@ -15,14 +15,20 @@ function toHHMM(minutes: number): string {
 
 /**
  * Start times every 15 minutes from opening, such that the service
- * (durationMin minutes) finishes at or before closing.
+ * (durationMin minutes) finishes at or before closing, skipping starts
+ * whose service would overlap a busy interval (minutes since midnight).
  */
-export function getSlots(hours: WorkingHours | undefined, durationMin: number): string[] {
+export function getSlots(
+  hours: WorkingHours | undefined,
+  durationMin: number,
+  busy: ReadonlyArray<{ start: number; end: number }> = [],
+): string[] {
   if (!hours) return [];
   const open = toMinutes(hours.start);
   const close = toMinutes(hours.end);
   const slots: string[] = [];
   for (let t = open; t + durationMin <= close; t += SLOT_STEP_MINUTES) {
+    if (busy.some((b) => t < b.end && b.start < t + durationMin)) continue;
     slots.push(toHHMM(t));
   }
   return slots;
